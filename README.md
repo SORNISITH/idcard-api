@@ -47,10 +47,6 @@ r.POST("/api/id", auth.RequireAuth(), guardapi.Limit(5, 10), func(c *gin.Context
 - `Person{Kind, Country, Number, FirstName, LastName, Birthday, Sex, Expires}`
 - `idcardapi.ErrPicture`, `idcardapi.ErrMissing`
 
-## Endpoints
-
-None.
-
 ## Limits
 
 - It reads, it does not prove that a document is real: a person must look at it.
