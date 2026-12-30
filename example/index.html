@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>idcard-api example</title>
+<style>
+body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+main{max-width:46rem;margin:auto;display:grid;gap:1rem}
+.bar{display:flex;justify-content:flex-end}
+.card{background:var(--nz-panel,#fff);border:var(--nz-border,1px solid #ccc);border-radius:var(--nz-round,0);padding:1rem;box-shadow:var(--nz-shadow,none)}
+button,textarea{font:inherit;padding:.4rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,monospace}
+button{background:var(--nz-primary,#1f5fa8);color:var(--nz-on-primary,#fff);border-color:var(--nz-primary,#1f5fa8);cursor:pointer}
+pre{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<div class="bar">
+  <label>Theme <select onchange="location='/?theme='+this.value"><option value="">Default</option>{{range .Themes}}<option value="{{.Name}}" {{if eq .Name $.Theme.Name}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
+</div>
+<h1>idcard-api</h1>
+<p>Parse the machine-readable lines of an ID card or passport. No database and no Tesseract needed for this text parser.</p>
+<div class="card">
+  <p>
+    <button type="button" onclick="sample('card')">Sample ID card</button>
+    <button type="button" onclick="sample('passport')">Sample passport</button>
+  </p>
+  <textarea id="text" rows="6"></textarea>
+  <p><button onclick="parse()">Parse text</button></p>
+  <pre id="out"></pre>
+</div>
+</main>
+<script>
+const samples = {
+  card: "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<<",
+  passport: "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10"
+}
+const out = document.getElementById('out')
+const text = document.getElementById('text')
+function sample(name) { text.value = samples[name] }
+async function parse() {
+  const res = await fetch('/api/parse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text.value }) })
+  out.textContent = res.status + '\n' + JSON.stringify(await res.json(), null, 2)
+}
+sample('card')
+</script>
+</body>
+</html>
