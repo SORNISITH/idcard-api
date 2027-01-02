@@ -31,7 +31,7 @@ var model []byte
 
 // Config [Public]: settings.
 type Config struct {
-	Command string        // "tesseract" (default)
+	Command string        // "tesseract" (default), or "tesseract-ocr" on Void Linux
 	Many    int           // 2 (default), pictures at the same time, the others wait
 	Timeout time.Duration // 15 * time.Second (default), for one picture with waiting
 }
@@ -64,6 +64,12 @@ type Module struct {
 func New(config Config) *Module {
 	if config.Command == "" {
 		config.Command = "tesseract"
+		// Void Linux names the program tesseract-ocr.
+		if _, err := exec.LookPath(config.Command); err != nil {
+			if path, err := exec.LookPath("tesseract-ocr"); err == nil {
+				config.Command = path
+			}
+		}
 	}
 	if config.Many <= 0 {
 		config.Many = 2

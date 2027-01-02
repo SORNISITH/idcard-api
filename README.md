@@ -24,7 +24,7 @@ xbps-install -S tesseract-ocr  # Void
 
 | Field | Type | Default |
 | --- | --- | --- |
-| `Command` | `string` | `"tesseract"` |
+| `Command` | `string` | `"tesseract"`, or `"tesseract-ocr"` on Void Linux |
 | `Many` | `int` | `2` pictures at the same time |
 | `Timeout` | `time.Duration` | `15 * time.Second` for one picture |
 
